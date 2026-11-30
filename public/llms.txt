@@ -13,3 +13,22 @@ Wickra Genome builds each asset's vector from the same wickra-core indicators th
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the ecosystem is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Demo](https://genome.wickra.org/demo): the indicator core running in the browser.
+- [Benchmarks](https://genome.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://genome.wickra.org/about): what it is, who it is for, how it is built.
+- [Wickra Genome for Rust](https://genome.wickra.org/api/rust): install line and a first example.
+- [Wickra Genome for Python](https://genome.wickra.org/api/python): install line and a first example.
+- [Wickra Genome for Node.js](https://genome.wickra.org/api/node): install line and a first example.
+- [Wickra Genome for WebAssembly](https://genome.wickra.org/api/wasm): install line and a first example.
+- [Wickra Genome for C and C++](https://genome.wickra.org/api/c): install line and a first example.
+- [Wickra Genome for C#](https://genome.wickra.org/api/csharp): install line and a first example.
+- [Wickra Genome for Go](https://genome.wickra.org/api/go): install line and a first example.
+- [Wickra Genome for Java](https://genome.wickra.org/api/java): install line and a first example.
+- [Wickra Genome for R](https://genome.wickra.org/api/r): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.
