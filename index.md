@@ -4,12 +4,14 @@ title: Wickra Genome — a vector database of the whole market
 titleTemplate: false
 
 hero:
-  name: "Wickra Genome"
+  name: "Wickra Genome "
   text: "The market as vectors."
   tagline: "A vector database of the whole market — every asset as a live feature vector over the streaming indicators. Similarity search, clustering and anomaly detection over microstructure DNA, byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Genome
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -146,6 +148,11 @@ Wickra Genome is part of the [Wickra](https://wickra.org) ecosystem. It builds e
 asset's vector from the 495 indicators the backtest registry resolves from
 [`wickra-core`](https://github.com/wickra-lib/wickra) — the same numbers a backtest
 or a live chart sees, turned into a searchable geometry of the whole market.
+
+The core itself ships more indicators than the registry carries: the registry
+takes every indicator a strategy can read as a number on each bar, and leaves
+out the few whose output is a table or optional (time-of-day profiles, the
+footprint, Ichimoku, Williams fractals), which `wickra-core` serves directly.
 
 > Wickra Genome is a software library, not a trading system, and comes with no
 > warranty — use at your own risk.
