@@ -27,7 +27,7 @@ console.log(JSON.parse(g.command(JSON.stringify({ cmd: 'similar', symbol: 'AAA',
 ```
 
 The same spec and data yield results byte-identical to the native build. See the
-[live demo](/demo) for the Wickra core running in your browser.
+[live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

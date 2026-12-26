@@ -38,7 +38,7 @@ features:
     details: "Vectors are built from the 495 indicators the backtest registry resolves for the whole ecosystem — the same numbers a backtest or a live chart sees, turned into geometry."
   - icon: 🌐
     title: Ten languages, one vector space
-    details: "The core is a JSON-over-C-ABI data API (Genome::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language queries the same market."
+    details: "feed the candles, build the vectors, then ask for similar, cluster or anomaly: every query is a JSON command that each binding passes unchanged to Genome::command_json."
   - icon: 🧪
     title: Deterministic, proven
     details: The same spec and data yield byte-identical similarity, clustering and anomaly results in every binding, pinned by a golden corpus in CI. Seeded k-means, stable tie-breaks, no wall-clock.
@@ -149,10 +149,8 @@ asset's vector from the 495 indicators the backtest registry resolves from
 [`wickra-core`](https://github.com/wickra-lib/wickra) — the same numbers a backtest
 or a live chart sees, turned into a searchable geometry of the whole market.
 
-The core itself ships more indicators than the registry carries: the registry
-takes every indicator a strategy can read as a number on each bar, and leaves
-out the few whose output is a table or optional (time-of-day profiles, the
-footprint, Ichimoku, Williams fractals), which `wickra-core` serves directly.
+Not every core indicator can be a coordinate —
+[why the registry leaves them out](https://backtest.wickra.org/#what-the-indicator-registry-carries).
 
-> Wickra Genome is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> Two assets that look alike today can part tomorrow; similarity is not a signal by itself.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

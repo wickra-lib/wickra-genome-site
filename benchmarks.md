@@ -3,13 +3,7 @@ title: Benchmarks
 description: "The headline figure is vectors per second — the rate at which the engine builds an asset's feature vector from its candles and folds it into the market cross-section, plus the…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Genome. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Genome benchmarks
 
 The headline figure is **vectors per second** — the rate at which the engine
 builds an asset's feature vector from its candles and folds it into the market
@@ -56,5 +50,3 @@ The `parallel` feature (default) parallelizes the per-symbol fold with rayon; th
 cross-section reductions and the seeded k-means always run serially in key order,
 so the single-threaded (`--no-default-features`, WASM) build returns byte-identical
 results at lower build throughput.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-genome/blob/main/BENCHMARKS.md), measured with the commands it names.

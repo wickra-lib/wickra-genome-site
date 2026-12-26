@@ -16,7 +16,6 @@ Wickra Genome builds each asset's vector from the same wickra-core indicators th
 
 ## Pages
 
-- [Demo](https://genome.wickra.org/demo): the indicator core running in the browser.
 - [Benchmarks](https://genome.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
 - [About](https://genome.wickra.org/about): what it is, who it is for, how it is built.
 - [Wickra Genome for Rust](https://genome.wickra.org/api/rust): install line and a first example.
