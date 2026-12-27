@@ -1,6 +1,7 @@
 # Java
 
-The Java binding links the C ABI via a small JNI shim. Construct a `Genome` from a
+The Java binding calls the C ABI through the Foreign Function & Memory API, so it
+needs JDK 22 or later. Construct a `Genome` from a
 JSON spec and drive it with `command(json) -> json`.
 
 ```xml
@@ -21,7 +22,10 @@ String spec =
   + "\"normalize\":\"z_score\",\"metric\":\"euclid\",\"seed\":24333}";
 
 try (Genome g = new Genome(spec)) {
-    g.command("{\"cmd\":\"build\",\"data\":{ /* symbol -> candles */ }}");
+    g.command("{\"cmd\":\"build\",\"data\":{"
+        + "\"AAA\":[{\"time\":0,\"open\":1,\"high\":1,\"low\":1,\"close\":1,\"volume\":0}],"
+        + "\"BBB\":[{\"time\":0,\"open\":2,\"high\":2,\"low\":2,\"close\":2,\"volume\":0}],"
+        + "\"CCC\":[{\"time\":0,\"open\":100,\"high\":100,\"low\":100,\"close\":100,\"volume\":0}]}}");
     String neighbours = g.command("{\"cmd\":\"similar\",\"symbol\":\"AAA\",\"k\":2}");
     System.out.println(neighbours);
 }

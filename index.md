@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-genome' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-genome' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-genome' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-genome-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-genome-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-genome/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Genome' },
@@ -95,11 +95,11 @@ const neighbours = JSON.parse(g.command(JSON.stringify({ cmd: 'similar', symbol:
 console.log(neighbours)`
 
 const cliCode = `# Build the market vectors and query by similarity:
-wickra-genome --spec genome.json --data ./data --similar AAA --k 5
+wickra-genome --spec genome.json --data ./data --op similar --symbol AAA --k 5
 
 # Cluster the market into regimes, or flag anomalies:
-wickra-genome --spec genome.json --data ./data --cluster 4
-wickra-genome --spec genome.json --data ./data --anomaly`
+wickra-genome --spec genome.json --data ./data --op cluster --k 4
+wickra-genome --spec genome.json --data ./data --op anomaly`
 
 const snippetTabs = [
   { label: 'Python', lang: 'python',     code: pyCode },
