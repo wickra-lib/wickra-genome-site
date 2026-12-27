@@ -4,13 +4,12 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct a `Genome`, `build` the vectors, then query with `command(json) -> json`.
 
 ```bash
-npm install wickra-genome-wasm
+npm install wickra-genome-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Genome } from 'wickra-genome-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { Genome } from 'wickra-genome-wasm'
 
 const spec = JSON.stringify({
   features: [{ kind: 'price', field: 'close' }],
