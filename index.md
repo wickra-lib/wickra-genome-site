@@ -4,12 +4,14 @@ title: Wickra Genome — a vector database of the whole market
 titleTemplate: false
 
 hero:
-  name: "Wickra Genome"
+  name: "Wickra Genome "
   text: "The market as vectors."
   tagline: "A vector database of the whole market — every asset as a live feature vector over the streaming indicators. Similarity search, clustering and anomaly detection over microstructure DNA, byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Genome
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -36,7 +38,7 @@ features:
     details: "Vectors are built from the 495 indicators the backtest registry resolves for the whole ecosystem — the same numbers a backtest or a live chart sees, turned into geometry."
   - icon: 🌐
     title: Ten languages, one vector space
-    details: "The core is a JSON-over-C-ABI data API (Genome::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language queries the same market."
+    details: "feed the candles, build the vectors, then ask for similar, cluster or anomaly: every query is a JSON command that each binding passes unchanged to Genome::command_json."
   - icon: 🧪
     title: Deterministic, proven
     details: The same spec and data yield byte-identical similarity, clustering and anomaly results in every binding, pinned by a golden corpus in CI. Seeded k-means, stable tie-breaks, no wall-clock.
@@ -46,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-genome' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-genome' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-genome' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-genome-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-genome-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-genome/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Genome' },
@@ -93,11 +95,11 @@ const neighbours = JSON.parse(g.command(JSON.stringify({ cmd: 'similar', symbol:
 console.log(neighbours)`
 
 const cliCode = `# Build the market vectors and query by similarity:
-wickra-genome --spec genome.json --data ./data --similar AAA --k 5
+wickra-genome --spec genome.json --data ./data --op similar --symbol AAA --k 5
 
 # Cluster the market into regimes, or flag anomalies:
-wickra-genome --spec genome.json --data ./data --cluster 4
-wickra-genome --spec genome.json --data ./data --anomaly`
+wickra-genome --spec genome.json --data ./data --op cluster --k 4
+wickra-genome --spec genome.json --data ./data --op anomaly`
 
 const snippetTabs = [
   { label: 'Python', lang: 'python',     code: pyCode },
@@ -147,5 +149,8 @@ asset's vector from the 495 indicators the backtest registry resolves from
 [`wickra-core`](https://github.com/wickra-lib/wickra) — the same numbers a backtest
 or a live chart sees, turned into a searchable geometry of the whole market.
 
-> Wickra Genome is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+Not every core indicator can be a coordinate —
+[why the registry leaves them out](https://backtest.wickra.org/#what-the-indicator-registry-carries).
+
+> Two assets that look alike today can part tomorrow; similarity is not a signal by itself.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

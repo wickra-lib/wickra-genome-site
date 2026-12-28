@@ -1,6 +1,6 @@
 # Python
 
-The Python package wraps the Rust core over the C ABI. Construct a `Genome`,
+The Python package is a native extension over the Rust core. Construct a `Genome`,
 `build` the vectors, then query with `command(json) -> json`.
 
 ```bash

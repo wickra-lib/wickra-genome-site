@@ -28,12 +28,13 @@ WASM and — over a C ABI — C, C++, C#, Go, Java and R. The same query runs an
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-genome).
+The vector engine, its reference CLI and the bindings are built from
+[wickra-lib/wickra-genome](https://github.com/wickra-lib/wickra-genome). License:
+[MIT](https://github.com/wickra-lib/wickra-genome/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-genome/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Genome is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. It surfaces geometric relationships over market data;
-it does not give financial advice. Use it at your own risk.
+A near neighbour in the vector space is a geometric relationship over past market data,
+not a forecast and not financial advice.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

@@ -16,7 +16,12 @@ const string spec =
     "\"normalize\":\"z_score\",\"metric\":\"euclid\",\"seed\":24333}";
 
 using var g = new Genome(spec);
-g.Command("{\"cmd\":\"build\",\"data\":{ /* symbol -> candles */ }}");
+g.Command("""
+{"cmd":"build","data":{
+  "AAA":[{"time":0,"open":1,"high":1,"low":1,"close":1,"volume":0}],
+  "BBB":[{"time":0,"open":2,"high":2,"low":2,"close":2,"volume":0}],
+  "CCC":[{"time":0,"open":100,"high":100,"low":100,"close":100,"volume":0}]}}
+""");
 var neighbours = g.Command("{\"cmd\":\"similar\",\"symbol\":\"AAA\",\"k\":2}");
 Console.WriteLine(neighbours);
 ```
